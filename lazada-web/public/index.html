@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lazada MoMo - Cookie Based</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .cookie-input {
+            margin: 20px 0;
+        }
+
+        .cookie-input label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .cookie-input textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            resize: vertical;
+        }
+
+        .cookie-input textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        button {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        .status {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.success {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+
+        .status.error {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+
+        .status.warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .result-link {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 10px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .copy-btn {
+            background: #4caf50;
+            padding: 10px 20px;
+            font-size: 14px;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .short-link-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-box strong {
+            color: #1976d2;
+        }
+
+        .info-box p {
+            color: #1976d2;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        .info-box ul {
+            margin: 10px 0 0 20px;
+            color: #1976d2;
+        }
+
+        .info-box li {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛍️ Lazada MoMo Link Extractor <span class="badge">Cookie Based</span></h1>
+        <p class="subtitle">Lấy link thanh toán MoMo bằng cookies - Deploy được lên Vercel</p>
+
+        <div class="info-box">
+            <strong>ℹ️ Cách lấy cookies từ Lazada:</strong>
+            <ul>
+                <li>1. Mở <a href="https://www.lazada.vn" target="_blank">lazada.vn</a> và đăng nhập</li>
+                <li>2. Nhấn F12 → Tab "Application" (Chrome) hoặc "Storage" (Firefox)</li>
+                <li>3. Chọn "Cookies" → "https://www.lazada.vn"</li>
+                <li>4. Copy tất cả cookies (Ctrl+A → Ctrl+C)</li>
+                <li>5. Paste vào ô bên dưới</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <div class="step-title">Bước 1: Nhập Cookies</div>
+            <div class="step-desc">Paste cookies từ Lazada vào ô bên dưới. Format: JSON array hoặc text</div>
+        </div>
+
+        <div class="cookie-input">
+            <label for="cookieInput">Cookies từ Lazada:</label>
+            <textarea 
+                id="cookieInput" 
+                placeholder='Paste cookies ở đây. Ví dụ:
+[{"name":"_gcl_au","value":"1.1.123456789"},{"name":"lzd_cid","value":"abc123"}]
+
+Hoặc format text:
+_gcl_au=1.1.123456789; lzd_cid=abc123; ...'
+            ></textarea>
+        </div>
+
+        <div class="button-group">
+            <button class="primary-btn" onclick="getMomoLink()">🎯 Lấy Link MoMo</button>
+            <button onclick="clearAll()">🗑️ Xóa Tất Cả</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 10px; color: #666;">Đang xử lý...</p>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="result-box" id="resultBox">
+            <div class="result-title">✅ Link thanh toán MoMo:</div>
+            <div class="result-link" id="fullLink"></div>
+            <button class="copy-btn" onclick="copyLink('full')">📋 Copy Link Đầy Đủ</button>
+
+            <div class="short-link-section" id="shortLinkSection" style="display: none;">
+                <div class="result-title">🔗 Link rút gọn:</div>
+                <div class="result-link" id="shortLink"></div>
+                <button class="copy-btn" onclick="copyLink('short')" style="background: #2196f3;">📋 Copy Link Rút Gọn</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showStatus(message, type = 'info') {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = message;
+            statusEl.className = 'status show ' + type;
+        }
+
+        function showLoading(show) {
+            const loadingEl = document.getElementById('loading');
+            loadingEl.className = show ? 'loading show' : 'loading';
+        }
+
+        function parseCookies(cookieText) {
+            try {
+                // Try to parse as JSON first
+                const parsed = JSON.parse(cookieText);
+                if (Array.isArray(parsed)) {
+                    return parsed;
+                }
+            } catch (e) {
+                // If not JSON, try to parse as cookie string
+                const cookies = [];
+                const pairs = cookieText.split(';');
+                
+                for (const pair of pairs) {
+                    const [name, ...valueParts] = pair.trim().split('=');
+                    if (name && valueParts.length > 0) {
+                        cookies.push({
+                            name: name.trim(),
+                            value: valueParts.join('=').trim()
+                        });
+                    }
+                }
+                
+                if (cookies.length > 0) {
+                    return cookies;
+                }
+            }
+            
+            return null;
+        }
+
+        async function getMomoLink() {
+            const cookieInput = document.getElementById('cookieInput').value.trim();
+            
+            if (!cookieInput) {
+                showStatus('❌ Vui lòng nhập cookies!', 'error');
+                return;
+            }
+
+            const cookies = parseCookies(cookieInput);
+            
+            if (!cookies || cookies.length === 0) {
+                showStatus('❌ Cookies không hợp lệ! Vui lòng kiểm tra lại format.', 'error');
+                return;
+            }
+
+            showLoading(true);
+            showStatus('🔄 Đang lấy link MoMo...', 'info');
+            document.getElementById('resultBox').classList.remove('show');
+
+            try {
+                const response = await fetch('/api/get-momo-link', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ cookies })
+                });
+
+                const data = await response.json();
+                showLoading(false);
+
+                if (data.status === 'success' && data.paymentLink) {
+                    document.getElementById('fullLink').textContent = data.paymentLink;
+                    document.getElementById('resultBox').classList.add('show');
+
+                    if (data.shortLink) {
+                        document.getElementById('shortLink').textContent = data.shortLink;
+                        document.getElementById('shortLinkSection').style.display = 'block';
+                        showStatus('✅ Đã lấy được link MoMo và rút gọn thành công!', 'success');
+                    } else {
+                        document.getElementById('shortLinkSection').style.display = 'none';
+                        showStatus('✅ Đã lấy được link MoMo!', 'success');
+                    }
+                } else {
+                    showStatus('❌ Lỗi: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showLoading(false);
+                showStatus('❌ Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function copyLink(type) {
+            const linkEl = type === 'short' 
+                ? document.getElementById('shortLink')
+                : document.getElementById('fullLink');
+            
+            const text = linkEl.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const linkType = type === 'short' ? 'rút gọn' : 'đầy đủ';
+                showStatus(`✅ Đã copy link ${linkType} vào clipboard!`, 'success');
+            }).catch(err => {
+                showStatus('❌ Không thể copy: ' + err.message, 'error');
+            });
+        }
+
+        function clearAll() {
+            document.getElementById('cookieInput').value = '';
+            document.getElementById('resultBox').classList.remove('show');
+            document.getElementById('status').classList.remove('show');
+            showStatus('🗑️ Đã xóa tất cả!', 'info');
+        }
+
+        // Allow Enter key in textarea
+        document.getElementById('cookieInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                getMomoLink();
+            }
+        });
+    </script>
+</body>
+</html>
